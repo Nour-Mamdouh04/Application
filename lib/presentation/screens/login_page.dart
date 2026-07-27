@@ -40,7 +40,7 @@ class _MyHomePageState extends State<MyHomePage> {
           return BlocConsumer<AuthCubit, AuthState>(
             listener: (context, state) {
               if (state is LoginSuccess) {
-                context.goNamed(Routes.homePage);
+                context.go(Routes.query);
               }
               if (state is AuthFailure) {
                 ScaffoldMessenger.of(
@@ -172,7 +172,6 @@ class _MyHomePageState extends State<MyHomePage> {
                                     hintStyle: TextStyle(fontFamily: "DMSans"),
                                     prefixIcon: Icon(Icons.lock_outline),
                                     enabledBorder: OutlineInputBorder(
-                                    
                                       borderRadius: BorderRadius.all(
                                         Radius.circular(30),
                                       ),
@@ -214,28 +213,33 @@ class _MyHomePageState extends State<MyHomePage> {
                             borderRadius: BorderRadius.circular(30),
                             gradient: const LinearGradient(
                               colors: [
-                                Color.fromARGB(255, 80, 80, 80), 
+                                Color.fromARGB(255, 80, 80, 80),
                                 Color.fromARGB(255, 132, 132, 131),
                                 Color.fromARGB(255, 1, 1, 0),
                               ],
                             ),
                           ),
-                    
-                       child: CustomAppButton(
-                              title: 'Login',
-                              fontWeight: FontWeight.bold,
-                              backgroundColor: const Color.fromARGB(224, 56, 56, 53),
-                              textColor: Colors.white,
-                              onPress: () {
-                                if (_formkey.currentState!.validate()) {
-                                 
-                                  context.read<AuthCubit>().login(
-                                        email: emailController.text,
-                                        password: passwordController.text,
-                                      );
-                                }
-                              },
+
+                          child: CustomAppButton(
+                            title: 'Login',
+                            fontWeight: FontWeight.bold,
+                            backgroundColor: const Color.fromARGB(
+                              224,
+                              56,
+                              56,
+                              53,
                             ),
+                            textColor: Colors.white,
+                            onPress: () {
+                              if (_formkey.currentState!.validate()) {
+                                context.read<AuthCubit>().login(
+                                  email: emailController.text,
+                                  password: passwordController.text,
+                                );
+                              }
+                              // context.go(Routes.query);
+                            },
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.all(20.0),
@@ -419,4 +423,3 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
-

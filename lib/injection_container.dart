@@ -94,7 +94,9 @@ abstract class InjectionHelper {
     );
 
     getIt.registerFactory<AuthCubit>(
-      () => AuthCubit(authUseCase: getIt<AuthUseCase>()),
+      () => AuthCubit(
+        authUseCase: getIt<AuthUseCase>(),
+        localStorage: getIt<BaseLocalStorage>(),),
     );
 
     

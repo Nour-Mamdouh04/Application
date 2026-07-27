@@ -11,23 +11,25 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
 
   @override
   void initState() {
     super.initState();
-    
-    
+
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
     );
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(_animationController);
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(_animationController);
     _animationController.forward();
 
-   
     _navigateToNextScreen();
   }
 
@@ -38,22 +40,17 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   }
 
   Future<void> _navigateToNextScreen() async {
-    
     await Future.delayed(const Duration(milliseconds: 2500));
 
     if (!mounted) return;
 
-   
     final localStorage = getIt<BaseLocalStorage>();
-    
-    
+
     final isCompleted = await localStorage.getBool('isOnboardingOpen');
 
     if (isCompleted ?? false) {
-   
       context.goNamed(Routes.login);
     } else {
-      
       context.goNamed(Routes.onboarding);
     }
   }
@@ -68,32 +65,18 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-            
               Image.asset(
-                "lib/core/utils/assets/images/splash.jpeg", 
+                "lib/core/utils/assets/images/splash.jpeg",
                 width: 200,
                 height: 200,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
-                  
                   return const Icon(
                     Icons.shopping_bag_outlined,
                     size: 100,
                     color: Color.fromARGB(255, 187, 171, 148),
                   );
                 },
-              ),
-              const SizedBox(height: 24),
-             
-              const Text(
-                "VELORA",
-                style: TextStyle(
-                  fontSize: 36,
-                  fontFamily: "DMSans",
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 4,
-                  color: Color.fromARGB(255, 121, 113, 72),
-                ),
               ),
             ],
           ),

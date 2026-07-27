@@ -13,24 +13,20 @@ import 'package:velora/presentation/screens/settings_page.dart';
 import 'package:velora/presentation/screens/sign_up.dart';
 import 'package:velora/presentation/screens/verification_page.dart';
 import 'package:velora/core/local_storage/base_local_storage.dart';
-import 'package:velora/presentation/screen/onboarding_screen.dart';
-import 'package:velora/presentation/screen/splash_screen.dart';
-
+import 'package:velora/presentation/screens/onboarding_screen.dart';
+import 'package:velora/presentation/screens/splash_screen.dart';
 
 class AppRouter {
   static final appRouter = GoRouter(
     initialLocation: "/",
 
     routes: [
-      
-       
       GoRoute(
         path: "/",
         name: Routes.splash,
         builder: (context, state) => const SplashScreen(),
       ),
 
-    
       GoRoute(
         path: "/onboarding",
         name: Routes.onboarding,
@@ -43,7 +39,6 @@ class AppRouter {
         builder: (context, state) => const SignUp(),
       ),
 
-      
       GoRoute(
         path: "/verify",
         name: Routes.verify,
@@ -52,8 +47,6 @@ class AppRouter {
           return VerificationPage(email: email ?? "");
         },
       ),
-
-     
       GoRoute(
         path: "/login",
         name: Routes.login,
@@ -69,20 +62,21 @@ class AppRouter {
         },
 
         branches: [
-        
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: "/query",
                 name: Routes.query,
                 builder: (context, state) {
-                  return const QueryResult();
+                  return QueryResult(
+                    email: state.extra as String?,
+                    localStorage: getIt<BaseLocalStorage>(),
+                  );
                 },
               ),
             ],
           ),
 
-        
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -95,7 +89,6 @@ class AppRouter {
             ],
           ),
 
-          
           StatefulShellBranch(
             routes: [
               GoRoute(

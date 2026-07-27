@@ -1,13 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:velora/app/contracts/auth_use_case.dart';
+import 'package:velora/core/local_storage/base_local_storage.dart';
 import 'package:velora/presentation/cubit/auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthUseCase authUseCase;
+  final BaseLocalStorage localStorage;
 
-  AuthCubit({required this.authUseCase}) : super(AuthInitial());
+  AuthCubit({required this.authUseCase, required this.localStorage})
+    : super(AuthInitial());
 
-  
   Future<void> signUp({
     required String email,
     required String password,
@@ -27,11 +29,7 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
- 
-  Future<void> verifyEmail({
-    required String email,
-    required String otp,
-  }) async {
+  Future<void> verifyEmail({required String email, required String otp}) async {
     emit(AuthLoading());
     final result = await authUseCase.verifyEmail(email: email, otp: otp);
     result.fold(
@@ -40,19 +38,18 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-
-  Future<void> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> login({required String email, required String password}) async {
     emit(AuthLoading());
     final result = await authUseCase.login(email: email, password: password);
-    result.fold(
-      (failure) => emit(AuthFailure(message: failure.msg)),
-      (data) {
-        final token = data['token'] ?? data['accessToken'] ?? "";
-        emit(LoginSuccess(token: token));
-      },
-    );
+    result.fold((failure) => emit(AuthFailure(message: failure.msg)), (
+      data,
+    ) async {
+      final token = data['token'] ?? data['accessToken'] ?? "";
+
+      await localStorage.setString("email", email);
+
+      emit(LoginSuccess(token: token));
+
+    });
   }
 }

@@ -47,7 +47,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     await localStorage.setBool('isOnboardingOpen', true);
     
     if (mounted) {
-      context.pushReplacementNamed(Routes.login);
+      context.pushReplacementNamed(Routes.signUp);
     }
   }
 
