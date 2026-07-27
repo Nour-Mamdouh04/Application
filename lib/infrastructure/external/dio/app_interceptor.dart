@@ -1,26 +1,20 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-// import 'package:go_router/go_router.dart';
+
 
 class AppInterceptors extends Interceptor {
   AppInterceptors(
-    // {required BaseLocalStorage sharedPrefs}
+    
     );
-      // : _sharedPrefs = sharedPrefs;
-
-  // final BaseLocalStorage _sharedPrefs;
+    
 
   @override
   Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    // final token = await _sharedPrefs.getString(LocalKeys.accessToken);
-
-    // if (token != null && token.isNotEmpty) {
-    //   options.headers['Authorization'] = 'Bearer $token';
-    // }
+    
 
     if (kDebugMode) {
       log('REQUEST[${options.method}] => PATH: ${options.path}');
@@ -38,8 +32,7 @@ class AppInterceptors extends Interceptor {
       );
     }
     if (response.statusCode == 401 || response.statusCode == 302) {
-      // await _sharedPrefs.clear();
-      // navigatorKey.currentContext!.push(Routes.loginRoute);
+     
     }
     super.onResponse(response, handler);
   }

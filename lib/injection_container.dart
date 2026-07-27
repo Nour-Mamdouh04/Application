@@ -17,6 +17,9 @@ import 'package:velora/domain/repos/auth_repo.dart';
 import 'package:velora/presentation/cubit/auth_cubit.dart';
 import 'package:velora/core/network/api/endpoints.dart';
 import 'package:velora/presentation/cubit/cart_cubit.dart'; 
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:velora/core/local_storage/base_local_storage.dart';
+import 'package:velora/infrastructure/external/shared_pref/shared_pref_impl.dart';
 
 final getIt = GetIt.instance;
 
@@ -31,6 +34,15 @@ Future<void> initDependencies() async {
 
 abstract class InjectionHelper {
   static Future<void> injectExternal() async {
+   
+    final sharedPreferences = await SharedPreferences.getInstance();
+    
+    
+    getIt.registerFactory<BaseLocalStorage>(
+      () => SharedPrefsLocalStorageImpl(preferences: sharedPreferences),
+    );
+
+    
     getIt.registerSingleton<Dio>(Dio());
 
     getIt.registerSingleton<AppInterceptors>(AppInterceptors());

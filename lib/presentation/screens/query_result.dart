@@ -79,7 +79,7 @@ class _QueryResultState extends State<QueryResult> {
                     padding: const EdgeInsets.all(12),
                     child: GestureDetector(
                       onTap: () {
-                        // log(response.items[index].id);
+                       
                         context.pushNamed(
                           Routes.productDetailsScreen,
                           queryParameters: {

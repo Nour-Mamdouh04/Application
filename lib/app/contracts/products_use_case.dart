@@ -11,7 +11,7 @@ class ProductsUseCase {
   Future<Either<Failure, ProductResponse>> call() async {
     return await productsRepo.getProducts();
   }
-  // new
+ 
   Future<Either<Failure, Product>> getProductById({required String id}) {
     return productsRepo.getProductById(id: id);
   }

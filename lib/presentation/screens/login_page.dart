@@ -115,9 +115,6 @@ class _MyHomePageState extends State<MyHomePage> {
                                     if (value == null || value.isEmpty) {
                                       return "Please enter your email.";
                                     }
-                                    if (!value.contains('@')) {
-                                      return "Please enter a valid email.";
-                                    }
                                     return null;
                                   },
                                   decoration: InputDecoration(
@@ -175,9 +172,7 @@ class _MyHomePageState extends State<MyHomePage> {
                                     hintStyle: TextStyle(fontFamily: "DMSans"),
                                     prefixIcon: Icon(Icons.lock_outline),
                                     enabledBorder: OutlineInputBorder(
-                                      // borderSide: BorderSide(
-                                      //   color: Color.fromARGB(255, 187, 171, 148),
-                                      // ),
+                                    
                                       borderRadius: BorderRadius.all(
                                         Radius.circular(30),
                                       ),
@@ -219,8 +214,8 @@ class _MyHomePageState extends State<MyHomePage> {
                             borderRadius: BorderRadius.circular(30),
                             gradient: const LinearGradient(
                               colors: [
-                                Color.fromARGB(255, 80, 80, 80), // Gold فاتح
-                                Color.fromARGB(255, 132, 132, 131), // Gold
+                                Color.fromARGB(255, 80, 80, 80), 
+                                Color.fromARGB(255, 132, 132, 131),
                                 Color.fromARGB(255, 1, 1, 0),
                               ],
                             ),
@@ -424,3 +419,4 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
+

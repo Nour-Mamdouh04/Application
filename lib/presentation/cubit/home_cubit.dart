@@ -7,16 +7,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   final ProductsUseCase productsUseCase;
 
-  // Future<void> getProducts() async {
-  //   emit(ProductsLoadingState());
-  //   // try {
-  //     final response = await productsUseCase.call();
-  //     return response.fold(
-  //       (failure) => emit(ProductsFailureState(message: failure.toString())),
-  //        (data) => emit(ProductsSuccessState(response: data)),
-  //       );
-
-  // }
+ 
   Future<void> getProducts() async {
     emit(ProductsLoadingState());
 
@@ -32,13 +23,10 @@ class HomeCubit extends Cubit<HomeState> {
         emit(ProductsSuccessState(response: data));
       },
     );
-    //   emit(ProductsSuccessState(response: response));
-    // } catch (e) {
-    //   emit(ProductsFailureState(message: e.toString()));
-    // }
+    
   }
 
-  // new
+ 
 
   Future<void> getProductById({required String id}) async {
     emit(GetProductByIdLoadingState());

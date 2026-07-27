@@ -7,5 +7,7 @@ class Routes{
   static const String cart = "cart";
   static const String settings = "settings";
   static const String verify = "verify";
+  static const String onboarding = "onboarding";
+  static const String splash = "splash";
 
 }
