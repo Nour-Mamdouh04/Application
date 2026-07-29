@@ -4,6 +4,6 @@ abstract class EndPoints {
   static const String login = "/auth/login"; 
   static const String signUp = "/auth/register"; 
   static const String verifyEmail = "/auth/verify-email";
-
+  static const String categories = "/categories";
   static get register => null;
 }

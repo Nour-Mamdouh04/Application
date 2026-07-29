@@ -6,7 +6,6 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit({required this.productsUseCase}) : super(InitialState());
 
   final ProductsUseCase productsUseCase;
-
  
   Future<void> getProducts() async {
     emit(ProductsLoadingState());
@@ -25,8 +24,6 @@ class HomeCubit extends Cubit<HomeState> {
     );
     
   }
-
- 
 
   Future<void> getProductById({required String id}) async {
     emit(GetProductByIdLoadingState());

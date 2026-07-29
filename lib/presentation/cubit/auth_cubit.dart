@@ -47,7 +47,7 @@ class AuthCubit extends Cubit<AuthState> {
       final token = data['token'] ?? data['accessToken'] ?? "";
 
       await localStorage.setString("email", email);
-
+      await localStorage.setString("accessToken", token);
       emit(LoginSuccess(token: token));
 
     });

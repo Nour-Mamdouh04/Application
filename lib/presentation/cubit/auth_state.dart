@@ -10,9 +10,7 @@ class SignUpSuccess extends AuthState {
   SignUpSuccess({required this.email});
 }
 
-
 class VerifyEmailSuccess extends AuthState {}
-
 
 class LoginSuccess extends AuthState {
   final String token;

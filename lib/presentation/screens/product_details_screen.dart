@@ -36,7 +36,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             context.pop();
           },
         ),
-        title: const Text(
+        title: Text(
           "Product Details",
           style: TextStyle(
             fontFamily: "DMSans",
@@ -114,7 +114,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
                         Text(
                           product.name,
                           style: const TextStyle(
@@ -124,7 +124,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        SizedBox(height: 10),
                         Text(
                           "${product.price} EGP",
                           style: const TextStyle(
@@ -134,7 +134,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
                         Row(
                           children: [
                             Container(
@@ -153,7 +153,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     color: Colors.amber,
                                     size: 16,
                                   ),
-                                  const SizedBox(width: 4),
+                                  SizedBox(width: 4),
                                   Text(
                                     "${product.rating.toStringAsFixed(1)} (${product.reviewsCount} reviews)",
                                     style: const TextStyle(
@@ -165,7 +165,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            SizedBox(width: 10),
                             Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 10,
@@ -189,8 +189,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 25),
-                        const Text(
+                        SizedBox(height: 25),
+                        Text(
                           "Description",
                           style: TextStyle(
                             fontSize: 18,
@@ -199,7 +199,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             color: Color.fromARGB(255, 121, 113, 72),
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         Text(
                           product.description,
                           style: TextStyle(
@@ -210,8 +210,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             height: 1.5,
                           ),
                         ),
-                        const SizedBox(height: 25),
-                        const Text(
+                        SizedBox(height: 25),
+                        Text(
                           "Specifications",
                           style: TextStyle(
                             fontSize: 18,
@@ -220,7 +220,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             color: Color.fromARGB(255, 121, 113, 72),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -239,7 +239,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       size: 20,
                                       color: Color.fromARGB(255, 121, 113, 72),
                                     ),
-                                    const SizedBox(height: 6),
+                                    SizedBox(height: 6),
                                     Text(
                                       "Weight",
                                       style: TextStyle(
@@ -247,10 +247,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         color: Theme.of(context).hintColor,
                                       ),
                                     ),
-                                    const SizedBox(height: 4),
+                                    SizedBox(height: 4),
                                     Text(
                                       "${product.weight} kg",
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12,
                                         fontFamily: "DMSans",
                                         fontWeight: FontWeight.bold,
@@ -277,7 +277,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       size: 20,
                                       color: Color.fromARGB(255, 121, 113, 72),
                                     ),
-                                    const SizedBox(height: 6),
+                                    SizedBox(height: 6),
                                     Text(
                                       "Color",
                                       style: TextStyle(
@@ -285,10 +285,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         color: Theme.of(context).hintColor,
                                       ),
                                     ),
-                                    const SizedBox(height: 4),
+                                    SizedBox(height: 4),
                                     Text(
                                       product.color,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12,
                                         fontFamily: "DMSans",
                                         fontWeight: FontWeight.bold,
@@ -313,7 +313,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       size: 20,
                                       color: Color.fromARGB(255, 121, 113, 72),
                                     ),
-                                    const SizedBox(height: 6),
+                                    SizedBox(height: 6),
                                     Text(
                                       "Discount",
                                       style: TextStyle(
@@ -321,10 +321,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         color: Theme.of(context).hintColor,
                                       ),
                                     ),
-                                    const SizedBox(height: 4),
+                                    SizedBox(height: 4),
                                     Text(
                                       "${product.discountPercentage}%",
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12,
                                         fontFamily: "DMSans",
                                         fontWeight: FontWeight.bold,
@@ -336,7 +336,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 40),
+                        SizedBox(height: 40),
                         Center(
                           child: CustomAppButton(
                             title: "Add to Bag",
@@ -349,8 +349,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             ),
                             textColor: Colors.white,
                             onPress: () {
-                                   
-                                    context.read<CartCubit>().addToCart(product);
+                              context.read<CartCubit>().addToCart(product);
 
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
@@ -362,7 +361,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             },
                           ),
                         ),
-                        const SizedBox(height: 20),
+                        SizedBox(height: 20),
                       ],
                     ),
                   ),

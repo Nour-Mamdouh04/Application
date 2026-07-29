@@ -65,9 +65,7 @@ class _VerificationPageState extends State<VerificationPage> {
           listener: (context, state) {
             if (state is VerifyEmailSuccess) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text("Email verified successfully!"),
-                ),
+                const SnackBar(content: Text("Email verified successfully!")),
               );
               context.pushReplacementNamed(Routes.login);
             } else if (state is AuthFailure) {
@@ -107,13 +105,13 @@ class _VerificationPageState extends State<VerificationPage> {
                       ),
                       SizedBox(height: 50),
                       Pinput(
-                        length: 4,
+                        length: 6,
                         controller: pinController,
                         defaultPinTheme: defaultPinTheme,
                         focusedPinTheme: focusedPinTheme,
                         validator: (value) {
-                          if (value == null || value.length < 4) {
-                            return "Please enter the full 4-digit code.";
+                          if (value == null || value.length < 6) {
+                            return "Please enter the full 6-digit code.";
                           }
                           return null;
                         },
@@ -132,18 +130,22 @@ class _VerificationPageState extends State<VerificationPage> {
                                   ],
                                 ),
                               ),
-                           child: CustomAppButton(
+                              child: CustomAppButton(
                                 title: 'Verify',
                                 fontWeight: FontWeight.bold,
-                                backgroundColor: const Color.fromARGB(224, 56, 56, 53),
+                                backgroundColor: const Color.fromARGB(
+                                  224,
+                                  56,
+                                  56,
+                                  53,
+                                ),
                                 textColor: Colors.white,
                                 onPress: () {
                                   if (_formKey.currentState!.validate()) {
-                                   
                                     context.read<AuthCubit>().verifyEmail(
-                                          email: widget.email,
-                                          otp: pinController.text,
-                                        );
+                                      email: widget.email,
+                                      otp: pinController.text,
+                                    );
                                   }
                                 },
                               ),

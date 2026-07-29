@@ -43,10 +43,7 @@ class AuthDataSourceImpl implements AuthDataSource {
     try {
       final response = await apiConsumer.post(
         path: EndPoints.verifyEmail,
-        body: {
-          "email": email,
-          "otp": otp, 
-        },
+        body: {"email": email, "otp": otp},
       );
       return response.fold(
         (failure) => Left(ServerFailure(msg: failure.msg)),
@@ -65,11 +62,9 @@ class AuthDataSourceImpl implements AuthDataSource {
     try {
       final response = await apiConsumer.post(
         path: EndPoints.login,
-        body: {
-          "email": email,
-          "password": password,
-        },
+        body: {"email": email, "password": password},
       );
+      print(response);
       return response.fold(
         (failure) => Left(ServerFailure(msg: failure.msg)),
         (data) => Right(data),

@@ -47,6 +47,7 @@ class AppRouter {
           return VerificationPage(email: email ?? "");
         },
       ),
+      
       GoRoute(
         path: "/login",
         name: Routes.login,

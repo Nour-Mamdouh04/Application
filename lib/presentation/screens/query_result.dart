@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:velora/core/local_storage/base_local_storage.dart';
-
+import 'package:velora/injection_container.dart';
+import 'package:velora/presentation/cubit/categories_cubit.dart';
 import '../../app/rounting/routes.dart';
 import '../../core/network/api/api_services.dart';
 import '../../core/utils/app_theme_cubit.dart';
@@ -11,7 +12,12 @@ import '../cubit/home_cubit.dart';
 import '../cubit/home_state.dart';
 
 class QueryResult extends StatefulWidget {
-  QueryResult({super.key, this.email, required this.localStorage, this.emailNew});
+  QueryResult({
+    super.key,
+    this.email,
+    required this.localStorage,
+    this.emailNew,
+  });
 
   final String? email;
   final BaseLocalStorage localStorage;
@@ -37,7 +43,9 @@ class _QueryResultState extends State<QueryResult> {
     super.initState();
     loadEmail();
     context.read<HomeCubit>().getProducts();
+    getIt<CategoriesCubit>().getCategories();
   }
+
   Future<void> loadEmail() async {
     widget.emailNew = await widget.localStorage.getString("email");
     setState(() {});
@@ -320,7 +328,7 @@ class _QueryResultState extends State<QueryResult> {
                                   SizedBox(height: 8),
                                   Text(
                                     "${product.price} EGP",
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: Color(0xff6A5535),
                                       fontWeight: FontWeight.bold,
                                       fontSize: 17,
@@ -432,7 +440,7 @@ class _QueryResultState extends State<QueryResult> {
                                   children: [
                                     Text(
                                       "${product.price} EGP",
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: Color(0xff6A5535),
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -442,7 +450,7 @@ class _QueryResultState extends State<QueryResult> {
                                         color: const Color(0xff7D6A42),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
-                                      child: const Padding(
+                                      child: Padding(
                                         padding: EdgeInsets.all(6),
                                         child: Icon(
                                           Icons.shopping_cart_outlined,

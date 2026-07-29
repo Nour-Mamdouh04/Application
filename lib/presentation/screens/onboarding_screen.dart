@@ -15,23 +15,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  
   static const Color brandGold = Color.fromARGB(255, 161, 146, 72);
 
   final List<Map<String, dynamic>> _onboardingData = [
     {
       "title": "Welcome to Velora",
-      "description": "Discover the fragrance that feels like you. Explore our luxury collection of custom scents.",
+      "description":
+          "Discover the fragrance that feels like you. Explore our luxury collection of custom scents.",
       "icon": Icons.shopping_bag_outlined,
     },
     {
       "title": "Clean & Curated",
-      "description": "Every accessory and fragrance is selected with strict standards for absolute premium quality.",
+      "description":
+          "Every accessory and fragrance is selected with strict standards for absolute premium quality.",
       "icon": Icons.verified_outlined,
     },
     {
       "title": "Fast & Secure Delivery",
-      "description": "Order with confidence. Experience safe payments, fast shipping, and direct tracking.",
+      "description":
+          "Order with confidence. Experience safe payments, fast shipping, and direct tracking.",
       "icon": Icons.local_shipping_outlined,
     },
   ];
@@ -45,7 +47,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _completeOnboarding() async {
     final localStorage = getIt<BaseLocalStorage>();
     await localStorage.setBool('isOnboardingOpen', true);
-    
+
     if (mounted) {
       context.pushReplacementNamed(Routes.signUp);
     }
@@ -58,7 +60,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Scaffold(
       body: Stack(
         children: [
-       
           Positioned(
             top: -100,
             left: -100,
@@ -67,11 +68,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color.fromARGB(255, 105, 93, 32).withValues(alpha: isDark ? 0.03 : 0.05),
+                color: const Color.fromARGB(
+                  255,
+                  105,
+                  93,
+                  32,
+                ).withValues(alpha: isDark ? 0.03 : 0.05),
               ),
             ),
           ),
-         
+
           Positioned(
             bottom: -150,
             right: -100,
@@ -80,13 +86,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               height: 400,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color:const Color.fromARGB(255, 105, 93, 32).withValues(alpha: isDark ? 0.03 : 0.05),
+                color: const Color.fromARGB(
+                  255,
+                  105,
+                  93,
+                  32,
+                ).withValues(alpha: isDark ? 0.03 : 0.05),
               ),
             ),
           ),
-         
 
-         
           PageView.builder(
             controller: _pageController,
             onPageChanged: (int index) {
@@ -101,7 +110,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    
                     Container(
                       width: 180,
                       height: 180,
@@ -112,12 +120,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Icon(
                         _onboardingData[index]["icon"] as IconData,
                         size: 90,
-                        color: brandGold, 
+                        color: brandGold,
                       ),
                     ),
-                    const SizedBox(height: 50),
-
-                 
+                    SizedBox(height: 50),
                     Text(
                       _onboardingData[index]["title"]!,
                       textAlign: TextAlign.center,
@@ -125,28 +131,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         fontFamily: "DMSans",
-                        letterSpacing: 0.8, 
+                        letterSpacing: 0.8,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
                     Text(
                       _onboardingData[index]["description"]!,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 15,
                         fontFamily: "DMSans",
-                        color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
+                        color: isDark
+                            ? Colors.grey.shade400
+                            : Colors.grey.shade600,
                         height: 1.6,
                       ),
                     ),
-                    const SizedBox(height: 100), 
+                    SizedBox(height: 100),
                   ],
                 ),
               );
             },
           ),
 
-          
           if (_currentPage < _onboardingData.length - 1)
             Positioned(
               top: 50,
@@ -165,7 +172,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-          
           Positioned(
             bottom: 40,
             left: 24,
@@ -173,13 +179,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                
                 _currentPage > 0
                     ? ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: brandGold, 
+                          backgroundColor: brandGold,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 12,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(20),
                           ),
@@ -191,7 +199,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             curve: Curves.easeInOut,
                           );
                         },
-                        child: const Text(
+                        child: Text(
                           "Back",
                           style: TextStyle(
                             fontSize: 16,
@@ -200,32 +208,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                         ),
                       )
-                    : const SizedBox(width: 85), 
+                    : SizedBox(width: 85),
 
-            
                 Row(
                   children: List.generate(
                     _onboardingData.length,
                     (index) => Container(
                       margin: const EdgeInsets.only(right: 6),
-                      width: _currentPage == index ? 24 : 8, 
+                      width: _currentPage == index ? 24 : 8,
                       height: 8,
                       decoration: BoxDecoration(
                         color: _currentPage == index
-                            ? brandGold 
-                            : (isDark ? Colors.grey.shade800 : Colors.grey.shade300), 
+                            ? brandGold
+                            : (isDark
+                                  ? Colors.grey.shade800
+                                  : Colors.grey.shade300),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
                   ),
                 ),
 
-                
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: brandGold, 
+                    backgroundColor: brandGold,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 12,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
@@ -245,7 +256,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     _currentPage == _onboardingData.length - 1
                         ? "Get Started"
                         : "Next",
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       fontFamily: "DMSans",

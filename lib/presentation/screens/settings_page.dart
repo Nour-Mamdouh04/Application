@@ -1,12 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:velora/core/local_storage/base_local_storage.dart';
 import 'package:velora/core/utils/app_theme_cubit.dart';
 import 'package:velora/core/utils/app_theme_state.dart';
 import 'package:velora/app/rounting/routes.dart';
+import 'package:velora/injection_container.dart';
 
-class SettingsPage extends StatelessWidget {
+class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  
+  String userEmail = "hello@gmail.com";
+  String userName = "Hello";
+  String userInitial = "H";
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserData();
+  }
+
+  
+  Future<void> _loadUserData() async {
+    final localStorage = getIt<BaseLocalStorage>();
+    final email = await localStorage.getString('email');
+    
+    if (email != null && email.isNotEmpty) {
+      setState(() {
+        userEmail = email;
+        
+       
+        userInitial = email[0].toUpperCase();
+        
+       
+        final namePart = email.contains('@') ? email.split('@')[0] : email;
+        
+       
+        if (namePart.isNotEmpty) {
+          userName = namePart[0].toUpperCase() + namePart.substring(1);
+        }
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,16 +72,16 @@ class SettingsPage extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
 
-           
+         
             Center(
               child: Column(
                 children: [
                   CircleAvatar(
                     radius: 45,
-                    backgroundColor: const Color.fromARGB(255, 121, 113, 72).withOpacity(0.1),
-                    child: const Text(
-                      "H", 
-                      style: TextStyle(
+                    backgroundColor: const Color.fromARGB(255, 121, 113, 72).withValues(alpha: 0.1),
+                    child: Text(
+                      userInitial, 
+                      style: const TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
                         color: Color.fromARGB(255, 121, 113, 72),
@@ -48,9 +89,9 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    "Hello",
-                    style: TextStyle(
+                  Text(
+                    userName, 
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       fontFamily: "DMSans",
@@ -58,7 +99,7 @@ class SettingsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    "hello@gmail.com",
+                    userEmail, 
                     style: TextStyle(
                       fontSize: 14,
                       color: Colors.grey.shade500,
@@ -70,7 +111,6 @@ class SettingsPage extends StatelessWidget {
             ),
             const SizedBox(height: 35),
 
-            
             const Text(
               "Preferences",
               style: TextStyle(
@@ -87,7 +127,7 @@ class SettingsPage extends StatelessWidget {
               child: BlocBuilder<AppThemeCubit, AppThemeState>(
                 builder: (context, state) {
                   return SwitchListTile(
-                    activeColor: const Color.fromARGB(255, 121, 113, 72),
+                   activeThumbColor: const Color.fromARGB(255, 121, 113, 72),
                     title: const Text(
                       "Dark Mode",
                       style: TextStyle(
@@ -98,7 +138,7 @@ class SettingsPage extends StatelessWidget {
                     secondary: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 121, 113, 72).withOpacity(0.1),
+                        color: const Color.fromARGB(255, 121, 113, 72).withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -109,7 +149,6 @@ class SettingsPage extends StatelessWidget {
                     ),
                     value: state.isDark,
                     onChanged: (bool value) {
-                     
                       context.read<AppThemeCubit>().toggleTheme();
                     },
                   );
@@ -118,7 +157,6 @@ class SettingsPage extends StatelessWidget {
             ),
             const SizedBox(height: 25),
 
-         
             const Text(
               "Account & Support",
               style: TextStyle(
@@ -156,11 +194,9 @@ class SettingsPage extends StatelessWidget {
             ),
             const SizedBox(height: 40),
 
-           
             Center(
               child: TextButton.icon(
                 onPressed: () {
-                 
                   context.pushReplacementNamed(Routes.login);
                 },
                 icon: const Icon(Icons.logout, color: Colors.red),
@@ -182,7 +218,6 @@ class SettingsPage extends StatelessWidget {
     );
   }
 
- 
   Widget _buildSettingsTile({
     required IconData icon,
     required String title,
@@ -192,7 +227,7 @@ class SettingsPage extends StatelessWidget {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: const Color.fromARGB(255, 121, 113, 72).withOpacity(0.1),
+          color: const Color.fromARGB(255, 121, 113, 72).withValues(alpha: 0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(
