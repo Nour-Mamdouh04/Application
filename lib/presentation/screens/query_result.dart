@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:velora/core/local_storage/base_local_storage.dart';
 import 'package:velora/injection_container.dart';
 import 'package:velora/presentation/cubit/categories_cubit.dart';
+import 'package:velora/presentation/cubit/categories_state.dart';
 import '../../app/rounting/routes.dart';
 import '../../core/network/api/api_services.dart';
 import '../../core/utils/app_theme_cubit.dart';
@@ -42,8 +44,6 @@ class _QueryResultState extends State<QueryResult> {
   void initState() {
     super.initState();
     loadEmail();
-    context.read<HomeCubit>().getProducts();
-    getIt<CategoriesCubit>().getCategories();
   }
 
   Future<void> loadEmail() async {
@@ -203,33 +203,82 @@ class _QueryResultState extends State<QueryResult> {
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 15),
-                  SizedBox(
-                    height: 45,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: categories.length,
-                      itemBuilder: (context, index) {
-                        return Container(
-                          margin: const EdgeInsets.only(right: 12),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xffE6D7B8),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Center(
-                            child: Text(
-                              categories[index],
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                  BlocBuilder<CategoriesCubit, CategoriesState>(
+                    builder: (context, state) {
+                      if (state is CategoriesLoadingState) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (state is CategoriesFailureState) {
+                        return Text(state.message);
+                      }
+                      if (state is CategoriesSuccessState) {
+                        final categories = state.response.categories;
+                        return SizedBox(
+                          height: 110,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: categories.length,
+                            itemBuilder: (context, index) {
+                              final image = categories[index].coverPictureUrl;
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 15),
+                                child: Column(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 30,
+                                      backgroundColor: const Color.fromARGB(
+                                        149,
+                                        216,
+                                        188,
+                                        133,
+                                      ),
+                                      child: ClipOval(
+                                        child: image.endsWith(".svg")
+                                            ? SvgPicture.network(
+                                                image,
+                                                width: 60,
+                                                height: 60,
+                                              )
+                                            : Image.network(
+                                                image,
+                                                width: 60,
+                                                height: 60,
+                                                fit: BoxFit.cover,
+                                                errorBuilder:
+                                                    (
+                                                      context,
+                                                      error,
+                                                      stackTrace,
+                                                    ) {
+                                                      return Image.asset(
+                                                        "lib/core/utils/assets/images/banner_3.png",
+                                                        width: 60,
+                                                        height: 60,
+                                                        fit: BoxFit.cover,
+                                                      );
+                                                    },
+                                              ),
+                                      ),
+                                    ),
+                                    SizedBox(height: 8),
+                                    SizedBox(
+                                      width: 75,
+                                      child: Text(
+                                        categories[index].name,
+                                        textAlign: TextAlign.center,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
                           ),
                         );
-                      },
-                    ),
+                      }
+                      return SizedBox();
+                    },
                   ),
                   SizedBox(height: 30),
                   Text(

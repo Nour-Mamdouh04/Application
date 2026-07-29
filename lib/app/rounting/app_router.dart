@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:velora/app/contracts/products_use_case.dart';
 import 'package:velora/app/rounting/routes.dart';
 import 'package:velora/injection_container.dart';
+import 'package:velora/presentation/cubit/categories_cubit.dart';
 import 'package:velora/presentation/cubit/home_cubit.dart';
 import 'package:velora/presentation/screens/cart_page.dart';
 import 'package:velora/presentation/screens/home_page.dart';
@@ -47,7 +48,7 @@ class AppRouter {
           return VerificationPage(email: email ?? "");
         },
       ),
-      
+
       GoRoute(
         path: "/login",
         name: Routes.login,
@@ -56,8 +57,14 @@ class AppRouter {
 
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return BlocProvider(
-            create: (_) => HomeCubit(productsUseCase: getIt<ProductsUseCase>()),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<HomeCubit>()..getProducts()),
+
+              BlocProvider(
+                create: (_) => getIt<CategoriesCubit>()..getCategories(),
+              ),
+            ],
             child: HomePage(navigationShell: navigationShell),
           );
         },
