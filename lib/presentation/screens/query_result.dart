@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:velora/core/local_storage/base_local_storage.dart';
-import 'package:velora/injection_container.dart';
 import 'package:velora/presentation/cubit/categories_cubit.dart';
 import 'package:velora/presentation/cubit/categories_state.dart';
 import '../../app/rounting/routes.dart';
@@ -31,14 +30,7 @@ class QueryResult extends StatefulWidget {
 class _QueryResultState extends State<QueryResult> {
   final ApiServices apiService = ApiServices();
 
-  final List<String> categories = [
-    "All",
-    "Women",
-    "Men",
-    "Summer",
-    "Fresh",
-    "Luxury",
-  ];
+  final PageController _pageController = PageController(viewportFraction: 0.9);
 
   @override
   void initState() {
@@ -161,36 +153,95 @@ class _QueryResultState extends State<QueryResult> {
                   ),
                   SizedBox(height: 25),
                   SizedBox(
-                    height: 190,
-                    child: PageView(
+                    height: 180,
+                    child: Stack(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(10.0),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: Image.asset(
-                              "lib/core/utils/assets/images/banner_1.png",
-                              fit: BoxFit.cover,
+                        PageView(
+                          controller: _pageController,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(5.0),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(20),
+                                child: Image.asset(
+                                  "lib/core/utils/assets/images/banner_1.png",
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(5.0),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(20),
+                                child: Image.asset(
+                                  "lib/core/utils/assets/images/banner_2.png",
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(5.0),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(20),
+                                child: Image.asset(
+                                  "lib/core/utils/assets/images/banner_3.png",
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 12),
+                            child: GestureDetector(
+                              onTap: () {
+                                _pageController.nextPage(
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeInOut,
+                                );
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: Colors.black87,
+                                  size: 18,
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.all(10.0),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: Image.asset(
-                              "lib/core/utils/assets/images/banner_2.png",
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(10.0),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: Image.asset(
-                              "lib/core/utils/assets/images/banner_3.png",
-                              fit: BoxFit.cover,
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 12),
+                            child: GestureDetector(
+                              onTap: () {
+                                _pageController.previousPage(
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeInOut,
+                                );
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.arrow_back_ios_new,
+                                  color: Colors.black87,
+                                  size: 18,
+                                ),
+                              ),
                             ),
                           ),
                         ),
